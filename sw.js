@@ -1,4 +1,4 @@
-const C='final-hesabi-v1',F=['./','index.html','manifest.webmanifest','icon.svg','icon-512.png'];
+const C='final-hesabi-v2',F=['./','index.html','manifest.webmanifest','icon.svg','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('final-hesabi-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Önce ağ, bağlantı yoksa önbellek

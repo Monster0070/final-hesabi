@@ -6,7 +6,9 @@
 <title>Final Hesabı</title>
 <meta name="theme-color" content="#fdf7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a161b" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
 <meta name="description" content="Vizeni yaz, her harf için finalden kaç alman gerektiğini gör.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Final Hesabı">
@@ -15,130 +17,173 @@
 <meta property="og:image" content="https://monster0070.github.io/final-hesabi/kart.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-512.png">
 <style>
-:root{color-scheme:light dark;
- --bg:#fdf7f9;--card:#fff;--ink:#28262d;--mute:#6d6470;--line:#eccbd7;--form:#b8265b;--tint:#fae6ed;--lead:#36343d;--onlead:#fff;--bad:#a83200}
+:root{color-scheme:light dark;--bg:#fdf7f9;--card:#fff;--ink:#28262d;--mute:#6d6470;--line:#eccbd7;--form:#b8265b;--tint:#fae6ed;--lead:#36343d;--onlead:#fff;--bad:#a83200;--ease:cubic-bezier(.2,.9,.25,1)}
 @media(prefers-color-scheme:dark){:root{--bg:#1a161b;--card:#231e25;--ink:#f1ebf0;--mute:#b0a3b0;--line:#51394a;--form:#f58bb0;--tint:#3a2833;--lead:#ece6ee;--onlead:#231e25;--bad:#ffa27a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:920px;margin:auto;padding:24px 16px 64px}
-h1{font-size:1.7rem;line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}
-h2{font-size:1.15rem;margin:40px 0 8px}
-p{margin:0}.mute{color:var(--mute);font-size:.9rem}
-input,select,button{font:inherit;color:inherit}
-input,select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-height:40px}
-input[type=number]{width:76px;text-align:center}
-button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;padding:7px 14px;min-height:40px}
-button:hover{border-color:var(--form)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:auto;padding:12px 16px 56px}
+h1,h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+input[type=number],input[type=text]{background:var(--card);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 8px;width:72px;text-align:center;font-weight:600;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{display:none}
+input[type=text]{width:100%;text-align:left}
+input[type=range]{accent-color:var(--form);width:100%;height:32px;margin:0}
 :focus-visible{outline:2px solid var(--form);outline-offset:2px}
-label{font-size:.85rem;color:var(--mute);display:inline-flex;flex-direction:column;gap:3px}
-.sum{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--form);padding:12px 0;margin:16px 0;display:flex;align-items:end;gap:28px;flex-wrap:wrap}
-.sum b{display:block;font-size:1.5rem;line-height:1.1}
-.sum .big b{font-size:2.6rem;color:var(--form);letter-spacing:-.03em}
-.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
-.course{background:var(--card);border:1px solid var(--line);border-left:10px solid var(--lead);padding:14px 16px;margin-top:12px}
-.top{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
-.top .name{flex:1 1 210px}.top .name input{width:100%;font-weight:600}
-.del{padding:7px 12px;color:var(--mute)}
-.bubbles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px;max-width:520px}
-.bub{border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:70px}
-.bub i{font-style:normal;font-weight:700;font-size:.9rem;width:46px;height:34px;border:2px solid var(--form);border-radius:50%;display:grid;place-items:center;color:var(--form)}
-.bub:hover:not(:disabled) i{background:var(--tint)}
-.bub[aria-pressed=true] i{background:var(--lead);border-color:var(--lead);color:var(--onlead)}
-.bub span{font-size:1.25rem;font-weight:600}
-.bub:disabled{cursor:not-allowed}.bub:disabled i{border-style:dashed;border-color:var(--line);color:var(--mute)}.bub:disabled span{color:var(--mute);font-size:.8rem;font-weight:400;line-height:1.8rem}
-.plan{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.plan input[type=range]{flex:1 1 180px;padding:0;border:0;background:none;accent-color:var(--form)}
-.res{flex:0 1 auto;min-width:210px}.res b{font-size:1.1rem}
-.warn{color:var(--bad);font-size:.9rem;margin-top:6px}.warn:empty{display:none}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:var(--card)}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:center;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{background:var(--tint);font-size:.85rem}
-.on{box-shadow:inset 3px 0 var(--form),inset -3px 0 var(--form)}
-td.f{color:var(--bad);font-weight:700}
-tfoot td{font-weight:700;border-top:2px solid var(--form)}
-details{margin-top:32px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
-details .bar{margin:12px 0}
+small,label{font-size:.8rem;color:var(--mute)}
 [hidden]{display:none!important}
-@media(max-width:560px){.sum{gap:18px}.sum .big b{font-size:2.1rem}.sum b{font-size:1.2rem}.res{min-width:100%}}
+.gear{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.gear:hover{color:var(--form)}
+
+/* Üst: ortalama halkası + çan */
+.hero{position:relative;display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center;padding:20px 0 8px}
+.ring{position:relative;width:230px;height:230px;margin:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bgc{stroke:var(--tint)}
+.ring .arc{stroke:var(--form);stroke-dasharray:0 1;transition:stroke-dasharray 1s var(--ease)}
+.ring .tick{stroke:var(--ink);stroke-width:14;opacity:.45}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#gano{font-size:3.6rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+#badge{font-size:.85rem;color:var(--mute);margin-top:4px}
+#badge.win{color:var(--form);font-weight:700}
+.pop{animation:pop .6s var(--ease)}
+@keyframes pop{0%{transform:scale(.8)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+.bell svg{display:block;width:100%;height:auto;overflow:visible}
+.bell .curve{fill:none;stroke:var(--lead);stroke-width:3}
+.bell .zone{fill:var(--tint)}
+.bell line{stroke:var(--line);stroke-width:2}
+.bell text{fill:var(--mute);font-size:17px;font-weight:600;text-anchor:middle}
+.bell circle{fill:var(--form);stroke:var(--bg);stroke-width:2.5}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute)}
+.ends b{color:var(--ink)}
+
+/* Stratejiler */
+.strats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:var(--tint);border-radius:12px;padding:4px;margin:16px 0 12px}
+.strats button{position:relative;min-height:52px;font-weight:600;font-size:.95rem;line-height:1.15;transition:color .3s}
+.strats button small{display:block;font-weight:400;color:inherit;opacity:.8}
+.strats button[aria-pressed=true]{color:var(--onlead)}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);background:var(--lead);border-radius:9px;transition:transform .5s var(--ease),opacity .3s}
+#tip{display:flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 4px;font-size:.92rem;text-align:left}
+#tip svg{flex:none;color:var(--form);animation:up 1.6s ease-in-out infinite}
+#tip b{color:var(--form)}
+@keyframes up{50%{transform:translateY(-4px)}}
+#note{font-size:.9rem;color:var(--bad);margin:8px 0 0}#note:empty{display:none}
+
+/* Dersler: optik form satırları */
+.row{position:relative;padding:12px 0 14px 22px;border-top:1px solid var(--line);animation:in .6s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+.row::before{content:"";position:absolute;left:0;top:18px;width:10px;height:22px;background:var(--lead)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.line{display:grid;grid-template-columns:1fr 72px 252px 76px;gap:14px;align-items:center}
+.nm{text-align:left;font-weight:600;min-height:44px;overflow-wrap:anywhere}
+.nm::after{content:"";display:inline-block;width:6px;height:6px;border:solid var(--mute);border-width:0 2px 2px 0;margin-left:8px;transform:translateY(-3px) rotate(45deg);transition:transform .35s var(--ease)}
+.nm[aria-expanded=true]::after{transform:rotate(225deg)}
+.bubs{display:grid;grid-template-columns:repeat(5,1fr);transition:opacity .3s}
+.bub{height:44px;display:grid;place-items:center;transition:transform .15s}
+.bub:active{transform:scale(.88)}
+.bub svg{width:46px;height:36px;overflow:visible}
+.bub ellipse{fill:none;stroke:var(--form);stroke-width:2}
+.bub path{fill:none;stroke:var(--lead);stroke-width:8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1.05;stroke-dashoffset:1.05;clip-path:url(#oval);transition:stroke-dashoffset .2s}
+.bub text{fill:var(--form);font-size:13px;font-weight:700;text-anchor:middle;transition:fill .2s}
+.bub[aria-pressed=true] path{stroke-dashoffset:0;transition:stroke-dashoffset .55s ease-out}
+.bub[aria-pressed=true] ellipse{stroke:var(--lead)}
+.bub[aria-pressed=true] text{fill:var(--onlead);transition-delay:.2s}
+.bub:disabled{opacity:.3;cursor:not-allowed}.bub:disabled ellipse{stroke-dasharray:3 3}
+.out{text-align:right;line-height:1}
+.out b{display:block;font-size:2.1rem;letter-spacing:-.03em}
+.out small{white-space:nowrap}
+.fail b{color:var(--bad)}
+.off .bubs{opacity:.25;pointer-events:none}
+.off .vz{border-color:var(--form);border-width:2px}
+.track{height:4px;background:var(--tint);margin-top:10px;border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--form);transform-origin:left;transform:scaleX(0);transition:transform .8s var(--ease)}
+.fail .track i{background:var(--bad)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden;min-height:0}
+.edit{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:14px 2px 4px}
+.edit label{display:grid;gap:3px}.edit .w{flex:1 1 180px}
+.del{color:var(--bad);height:44px;padding:0 8px}
+.add{width:100%;min-height:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:1.5rem;color:var(--form)}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 24px))}
+dialog::backdrop{background:#0008}
+dialog[open]{animation:in .35s var(--ease)}
+.set{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.set label{font-size:.95rem;color:var(--ink)}
+.set input[type=checkbox]{width:24px;height:24px;accent-color:var(--form);justify-self:center}
+.lims{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}.lims label{text-align:center}.lims input{width:100%}
+.foot{display:flex;justify-content:space-between}.foot button{min-height:44px;font-weight:600}.foot .ok{background:var(--lead);color:var(--onlead);border-radius:8px;padding:0 22px}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;gap:8px;padding-top:8px}.ring{width:200px;height:200px}#gano{font-size:3.2rem}
+ .strats button{font-size:.85rem}
+ .line{grid-template-columns:64px 1fr;gap:6px 10px}.nm{grid-column:1/-1;padding-right:84px}.vz{width:64px!important}
+ .out{position:absolute;right:0;top:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="oval"><ellipse cx="23" cy="18" rx="21" ry="16"/></clipPath></svg>
 <main>
 <h1>Final Hesabı</h1>
-<p class="mute">Hedef harfini işaretle, altında finalden alman gereken en düşük notu gör.</p>
-
-<section class="sum" aria-live="polite">
- <div class="big"><span class="mute">Genel ortalama (GANO)</span><b id="gano"></b></div>
- <div><span class="mute">Bu dönem (YANO)</span><b id="yano"></b></div>
- <p class="mute" id="sumNote"></p>
-</section>
-
-<div class="bar">
- <label>Çan senaryosu<select id="scen"></select></label>
- <label id="customBox">Harf sınırı kayması<input type="number" id="custom" min="-40" max="40"></label>
- <label>Güvenlik payı (puan)<input type="number" id="margin" min="0" max="40"></label>
- <label>Tüm derslerin hedefi<select id="all"><option value="">Seç</option></select></label>
-</div>
-<p class="mute" id="scenNote" style="margin-top:8px"></p>
-
-<div id="courses"></div>
-<p style="margin-top:12px"><button id="add">Ders ekle</button></p>
-
-<h2>Aynı final notlarıyla çan senaryoları</h2>
-<p class="mute" style="margin-bottom:8px">Yukarıda planladığın finalleri alırsan her senaryoda hangi harf gelir.</p>
-<div class="scroll"><table id="cmp"></table></div>
-
-<details>
- <summary>Not sistemi ve önceki krediler</summary>
- <div class="bar">
-  <label>Vize ağırlığı (%)<input type="number" data-set="wv" min="0" max="99"></label>
-  <label>Final barajı<input type="number" data-set="minFinal" min="0" max="100"></label>
-  <label>Önceki kredi<input type="number" data-set="prevCredit" min="0"></label>
-  <label>Önceki puan<input type="number" data-set="prevPoint" min="0" step="0.5"></label>
+<section class="hero">
+ <div class="ring">
+  <svg viewBox="0 0 230 230" aria-hidden="true"><circle class="bgc" cx="115" cy="115" r="104"/><circle class="arc" cx="115" cy="115" r="104" pathLength="1"/><g id="ticks"></g></svg>
+  <div><span id="gano">–</span><span id="badge" role="status"></span></div>
  </div>
- <p class="mute">Harflerin çansız alt sınırları:</p>
- <div class="bar" id="lims"></div>
- <p class="mute">Varsayılanlar Ordu Üniversitesi Önlisans ve Lisans Yönetmeliği madde 27 ve 28'den. Muaf veya önceki derslerin varsa kredisini ve puanını (kredi × katsayı) gir. Başarı notu en yakın tam sayıya yuvarlanır, ortalama iki basamakta kesilir.</p>
- <p style="margin-top:14px"><button id="reset">Başlangıç değerlerine dön</button></p>
-</details>
+ <div class="bell">
+  <svg viewBox="0 0 600 190" aria-hidden="true"><path class="zone"/><g id="bt"></g><path class="curve"/><g id="bd"></g></svg>
+  <div id="shiftBox"><input type="range" id="shift" min="-10" max="10" step="1" aria-label="Çan kayması, puan"><div class="ends"><span>kolay</span><b id="shiftTxt"></b><span>zor</span></div></div>
+ </div>
+ <button class="gear" id="gear" aria-label="Ayarlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
+</section>
+<div class="strats" role="group" aria-label="Hedef ortalama"><span class="pill"></span></div>
+<p id="note" role="status"></p>
+<button id="tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg><span></span></button>
+<h2>Dersler</h2>
+<div id="courses"></div>
+<button class="add" id="add" aria-label="Ders ekle">+</button>
 </main>
 
-<template id="tpl">
- <article class="course">
-  <div class="top">
-   <label class="name">Ders<input data-k="name" type="text"></label>
-   <label>Kredi<input data-k="credit" type="number" min="0" step="0.5"></label>
-   <label>Vize<input data-k="vize" type="number" min="0" max="100" step="0.5" inputmode="decimal"></label>
-   <label class="t">Sınıf ort.<input data-k="mean" type="number" min="0" max="100" step="0.1"></label>
-   <label class="t">Std. sapma<input data-k="sd" type="number" min="0.1" max="50" step="0.1"></label>
-   <button class="del">Sil</button>
-  </div>
-  <div class="body">
-   <div class="bubbles"></div>
-   <div class="plan">
-    <label>Planlanan final<input type="number" class="fin" min="0" max="100"></label>
-    <input type="range" class="rng" min="0" max="100">
-    <p class="res"></p>
-   </div>
-  </div>
-  <p class="warn"></p>
- </article>
-</template>
+<dialog id="dlg" aria-label="Ayarlar">
+ <div class="set">
+  <label for="s1">Güvenlik payı</label><input id="s1" type="number" data-set="margin" min="0" max="10">
+  <label for="s2">Vize ağırlığı %</label><input id="s2" type="number" data-set="wv" min="0" max="99">
+  <label for="s3">Final barajı</label><input id="s3" type="number" data-set="minFinal" min="0" max="100">
+  <label for="s4">Önceki kredi</label><input id="s4" type="number" data-set="prevCredit" min="0">
+  <label for="s5">Önceki puan (kredi × katsayı)</label><input id="s5" type="number" data-set="prevPoint" min="0" step="0.5">
+  <label for="s6">T skoru (ortalama ve sapmayı derse dokunup gir)</label><input id="s6" type="checkbox">
+ </div>
+ <div class="lims" id="lims"></div>
+ <div class="foot"><button id="reset">Sıfırla</button><button class="ok" id="ok">Tamam</button></div>
+</dialog>
+
+<template id="tpl"><article class="row">
+ <div class="line">
+  <button class="nm" aria-expanded="false"></button>
+  <input class="vz" data-k="vize" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="vize">
+  <div class="bubs" role="group"></div>
+  <div class="out"><b>–</b><small></small></div>
+ </div>
+ <div class="track"><i></i></div>
+ <div class="more" inert><div><div class="edit">
+  <label class="w">Ders<input data-k="name" type="text"></label>
+  <label>Kredi<input data-k="credit" type="number" min="0" step="0.5"></label>
+  <label class="t">Sınıf ort.<input data-k="mean" type="number" min="0" max="100" step="0.1"></label>
+  <label class="t">Sapma<input data-k="sd" type="number" min="0.1" max="50" step="0.1"></label>
+  <label class="w fl">Final<input type="range" class="rng" min="0" max="100"></label>
+  <button class="del">Sil</button>
+ </div></div></div>
+</article></template>
 
 <script id="logic">
 const L=['AA','BA','BB','CB','CC'], K={AA:4,BA:3.5,BB:3,CB:2.5,CC:2,F3:1.5,DD:1,FD:.5,FF:0};
 const isNum=x=>typeof x==='number'&&isFinite(x);
-const defaults=()=>({scen:'0',custom:-3,margin:5,wv:40,minFinal:50,prevCredit:0,prevPoint:0,
+const defaults=()=>({strat:3,shift:0,t:false,margin:5,wv:40,minFinal:50,prevCredit:0,prevPoint:0,
  lims:{AA:92,BA:84,BB:76,CB:68,CC:60},
  courses:[['Anatomi',3],['Hemşirelik Esasları I',6],['Fizyoloji',3],['Biyokimya',2],['Hemşirelikte İletişim',2],['Atatürk İlkeleri ve İnkılap Tarihi I',2],['Türk Dili I',2],['Sağlıklı Yaşam ve Egzersiz',2],['Stresle Başetme',2]]
   .map(([name,credit])=>({name,credit,vize:null,target:'BB',final:null,mean:null,sd:null}))});
-const SC=[['0','Çan yok'],['-5','Çan 5 puan lehine'],['-10','Çan 10 puan lehine'],['5','Çan 5 puan aleyhine'],['c','Özel kayma'],['t','T skoru']];
+const scen=S=>S.t?'t':String(S.shift);
 const round=x=>Math.floor(x+.5+1e-9);
 const ham=(S,v,f)=>round((v*S.wv+f*(100-S.wv))/100);
 // Türkiye'de yaygın T tablosu: sınıf ortalaması yükseldikçe AA için gereken T düşer
@@ -146,7 +191,7 @@ const tAA=m=>m>80?57:m>70?59:m>62.5?61:m>57.5?63:m>52.5?65:m>47.5?67:m>42.5?69:7
 const tReady=c=>isNum(c.mean)&&isNum(c.sd)&&c.sd>0;
 function limits(S,c,sc){
  if(sc==='t'&&tReady(c)) return L.map((l,i)=>[l,Math.max(0,c.mean+c.sd*(tAA(c.mean)-5*i-50)/10)]);
- const d=sc==='t'?0:sc==='c'?(S.custom||0):+sc;
+ const d=sc==='t'?0:+sc;
  return L.map(l=>[l,S.lims[l]+d]);
 }
 function grade(S,c,f,sc){
@@ -161,7 +206,7 @@ function need(S,c,letter,sc){
 }
 function plan(S,c){
  if(!c.target) return isNum(c.final)?c.final:0;
- const n=need(S,c,c.target,S.scen);
+ const n=need(S,c,c.target,scen(S));
  return n===null?100:Math.min(100,n+(S.margin||0));
 }
 function averages(S,sc){
@@ -170,73 +215,149 @@ function averages(S,sc){
  const tc=cr+(S.prevCredit||0);
  return {yano:cr?pt/cr:null,gano:tc?(pt+(S.prevPoint||0))/tc:null};
 }
+const live=S=>S.courses.filter(c=>isNum(c.vize)&&c.credit>0);
+// Hedef ortalamaya en az zorlanmayla ulaşan harfleri seçer. Yüksek finalin maliyeti küpüyle artar.
+function optimize(S,goal){
+ const cs=live(S),sc=scen(S);if(!cs.length)return null;
+ let dp=new Map([[0,[0,[]]]]);
+ for(const c of cs){
+  let op=L.filter(l=>need(S,c,l,sc)!==null);if(!op.length)op=['CC'];
+  op=op.map(l=>{const f=plan(S,{...c,target:l});return [l,Math.round(K[grade(S,c,f,sc).l]*c.credit*4),Math.max(0,f-40)**3]});
+  const nx=new Map();
+  for(const [p,[cost,pick]] of dp)for(const [l,q,k] of op){const o=nx.get(p+q);if(!o||cost+k<o[0])nx.set(p+q,[cost+k,[...pick,l]])}
+  dp=nx;
+ }
+ const tc=cs.reduce((a,c)=>a+c.credit,S.prevCredit||0),g=p=>(p/4+(S.prevPoint||0))/tc;
+ const all=[...dp],ok=all.filter(([p])=>g(p)>=goal-1e-9);
+ const best=ok.length?ok.reduce((a,b)=>b[1][0]<a[1][0]?b:a):all.reduce((a,b)=>b[0]>a[0]?b:a);
+ return {ok:ok.length>0,gano:g(best[0]),targets:new Map(cs.map((c,i)=>[c,best[1][1][i]]))};
+}
+// Final puanı başına ortalamaya en çok katkı veren sıradaki harf
+function bestStep(S){
+ const cs=live(S),sc=scen(S),tc=cs.reduce((a,c)=>a+c.credit,S.prevCredit||0);let best=null;
+ for(const c of cs){
+  const f=plan(S,c),g=grade(S,c,f,sc),i=g.pass?L.indexOf(g.l):L.length;if(!i)continue;
+  const l=L[i-1];if(need(S,c,l,sc)===null)continue;
+  const df=plan(S,{...c,target:l})-f,dg=(K[l]-K[g.l])*c.credit/tc;
+  if(df>0&&dg>0&&(!best||dg/df>best.dg/best.df))best={c,l,df,dg};
+ }
+ return best;
+}
 </script>
 <script>
-const KEY='final-hesabi-bos-v1',$=s=>document.querySelector(s);
+const KEY='final-hesabi-v2',OLD='final-hesabi-v1',$=s=>document.querySelector(s);
 let S=defaults();
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.courses))S={...S,...o}}catch{}
-const fmt=x=>x===null?'–':(Math.floor(x*100+1e-9)/100).toFixed(2).replace('.',',');
+try{
+ const o=JSON.parse(localStorage.getItem(KEY)),p=JSON.parse(localStorage.getItem(OLD));
+ if(o&&Array.isArray(o.courses))S={...S,...o};
+ else if(p&&Array.isArray(p.courses))for(const k of ['wv','minFinal','prevCredit','prevPoint','lims','courses'])if(p[k]!=null)S[k]=p[k];
+}catch{}
+const ST=[[2.5,'Rahat','2,50'],[3,'Onur','3,00'],[3.5,'Y. onur','3,50'],[4.5,'Zirve','en yüksek']];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const still=()=>calm.matches||document.hidden;
+const fmt=x=>(Math.floor(x*100+1e-9)/100).toFixed(2).replace('.',',');
 const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
-// Sayı alanı: boşsa null, sınır dışıysa en yakın geçerli değer
-const val=i=>{if(i.value==='')return null;let n=i.valueAsNumber;if(!isFinite(n))return null;if(i.min!=='')n=Math.max(+i.min,n);if(i.max!=='')n=Math.min(+i.max,n);return n};
+const sv=(t,a={},txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const val=i=>{let n=i.valueAsNumber;if(i.value===''||!isFinite(n))return null;if(i.min!=='')n=Math.max(+i.min,n);if(i.max!=='')n=Math.min(+i.max,n);return n};
 const clampBox=i=>i.addEventListener('change',()=>{const n=val(i);if(n!==null)i.value=n});
-let rows=[];
 
+// Sayı sayacı
+const tw=new WeakMap();
+function count(e,to,f){
+ const o=tw.get(e);if(o){if(o.to===to)return;cancelAnimationFrame(o.id)}
+ if(to===null){tw.delete(e);e.textContent='–';return}
+ const from=o?o.now:0,st={to,now:from,id:0},t0=performance.now();tw.set(e,st);
+ if(still()){st.now=to;e.textContent=f(to);return}
+ const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/700)),k=1-(1-p)**4;st.now=p===1?to:from+(to-from)*k;e.textContent=f(st.now);if(p<1)st.id=requestAnimationFrame(step)};
+ st.id=requestAnimationFrame(step);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;update()});
+
+// Çan eğrisi: sınırlar ve eğri birlikte kayar, dersler başarı notunda durur
+const X=s=>(s-32)/70*600,H=(s,d)=>150-125*Math.exp(-(((s-70-d)/13)**2)/2);
+const bell={d:0,dots:new Map(),run:0};
+const BT=L.map(l=>{const g=sv('g');g.append(sv('line',{y1:150,y2:160}),sv('text',{y:182},l));$('#bt').append(g);return [l,g]});
+function drawBell(){
+ const d=bell.d;let p='';for(let s=32;s<=102;s+=1.5)p+=(p?'L':'M')+X(s).toFixed(1)+' '+H(s,d).toFixed(1);
+ $('.curve').setAttribute('d',p);
+ const a=Math.max(32,S.lims.CC+d);let z='M'+X(a)+' 150';for(let s=a;s<102;s+=1.5)z+='L'+X(s).toFixed(1)+' '+H(s,d).toFixed(1);$('.zone').setAttribute('d',z+'L600 150Z');
+ for(const [l,g] of BT)g.setAttribute('transform','translate('+X(S.lims[l]+d)+' 0)');
+ for(const o of bell.dots.values()){o.e.setAttribute('cx',X(o.x));o.e.setAttribute('cy',H(o.x,d)-o.k*13)}
+}
+function runBell(){
+ cancelAnimationFrame(bell.run);
+ const D=S.t?0:S.shift,step=()=>{
+  const q=still()?1:.14;let m=Math.abs(D-bell.d);bell.d+=(D-bell.d)*q;
+  for(const o of bell.dots.values()){m=Math.max(m,Math.abs(o.to-o.x),Math.abs(o.tk-o.k));o.x+=(o.to-o.x)*q;o.k+=(o.tk-o.k)*q}
+  drawBell();if(m>.02&&q<1)bell.run=requestAnimationFrame(step)};
+ step();
+}
+
+let rows=[],lastWin='';
 function build(){
- $('#scen').replaceChildren(...SC.map(([v,n])=>new Option(n,v)));$('#scen').value=S.scen;
- $('#all').replaceChildren(new Option('Seç',''),...L.map(l=>new Option(l,l)));
- $('#custom').value=S.custom;$('#margin').value=S.margin;
+ $('.strats').querySelectorAll('button').forEach(b=>b.remove());
+ $('.strats').append(...ST.map(([g,n,s])=>{const b=el('button',n);b.append(el('small',s));b.dataset.g=g;b.onclick=()=>{S.strat=g;update()};return b}));
+ $('#shift').value=S.shift;$('#s6').checked=S.t;
  document.querySelectorAll('[data-set]').forEach(i=>i.value=S[i.dataset.set]);
  $('#lims').replaceChildren(...L.map(l=>{const b=el('label',l),i=el('input');i.type='number';i.min=0;i.max=100;i.value=S.lims[l];clampBox(i);i.oninput=()=>{const n=val(i);if(n!==null){S.lims[l]=n;update()}};b.append(i);return b}));
- rows=[];$('#courses').replaceChildren(...S.courses.map(c=>{
-  const n=$('#tpl').content.firstElementChild.cloneNode(true),q=s=>n.querySelector(s);
-  n.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;i.value=c[k]??'';if(k!=='name')clampBox(i);
-   i.oninput=()=>{c[k]=k==='name'?i.value:val(i);update()}});
+ bell.dots.clear();$('#bd').replaceChildren();
+ rows=[];$('#courses').replaceChildren(...S.courses.map((c,ix)=>{
+  const n=$('#tpl').content.firstElementChild.cloneNode(true),q=s=>n.querySelector(s);n.style.setProperty('--i',ix);
+  n.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;i.value=c[k]??'';if(k!=='name')clampBox(i);i.oninput=()=>{c[k]=k==='name'?i.value:val(i);update()}});
+  q('.nm').onclick=()=>{const o=q('.more').classList.toggle('open');q('.more').inert=!o;q('.nm').setAttribute('aria-expanded',o)};
   q('.del').onclick=()=>{if(confirm((c.name||'Ders')+' silinsin mi?')){S.courses.splice(S.courses.indexOf(c),1);build()}};
-  const bubs=L.slice().reverse().map(l=>{const b=el('button',null,'bub');b.append(el('i',l),el('span'));b.onclick=()=>{c.target=l;update()};return [l,b]});
-  q('.bubbles').append(...bubs.map(b=>b[1]));
-  const man=i=>()=>{c.target=null;c.final=val(i)??0;update()};
-  q('.fin').oninput=man(q('.fin'));q('.rng').oninput=man(q('.rng'));clampBox(q('.fin'));
+  q('.rng').oninput=()=>{S.strat=null;c.target=null;c.final=+q('.rng').value;update()};
+  const bubs=L.slice().reverse().map(l=>{const b=el('button',null,'bub'),s=sv('svg',{viewBox:'0 0 46 36','aria-hidden':'true'});
+   s.append(sv('path',{d:'M4 22L13 5L11 31L20 3L18 33L27 3L26 33L35 5L33 31L42 13L41 24',pathLength:1}),sv('ellipse',{cx:23,cy:18,rx:21,ry:16}),sv('text',{x:23,y:22.5},l));
+   b.append(s);b.onclick=()=>{S.strat=null;c.target=l;update()};return [l,b]});
+  q('.bubs').append(...bubs.map(b=>b[1]));
   rows.push({c,n,q,bubs});return n}));
  update();
 }
 
 function update(){
+ const sc=scen(S);let note='';
+ if(S.strat){const o=optimize(S,S.strat);if(o){for(const [c,l] of o.targets)c.target=l;if(!o.ok&&S.strat<=4)note='Bu vizelerle en fazla '+fmt(o.gano)}}
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
- $('#customBox').hidden=S.scen!=='c';
- $('#scenNote').textContent=S.scen==='t'?'Her dersin sınıf ortalamasını ve standart sapmasını başarı notu üzerinden gir. Yaygın T skoru tablosu kullanılır, okulunki farklı olabilir. Boş derslerde çansız sınırlar geçerlidir.'
-  :S.scen==='0'?'Yönetmelikteki sabit harf sınırları.':'Tüm harf sınırları, geçme sınırı dahil, bu kadar kayar. Final barajı değişmez.';
+ $('#note').textContent=note;
+ const si=ST.findIndex(s=>s[0]===S.strat);
+ document.querySelectorAll('.strats button').forEach((b,i)=>b.setAttribute('aria-pressed',i===si));
+ $('.pill').style.opacity=si<0?0:1;if(si>=0)$('.pill').style.transform='translateX('+si*100+'%)';
+ $('#shiftBox').hidden=S.t;$('#shiftTxt').textContent=S.shift?(S.shift>0?'+':'−')+Math.abs(S.shift)+' puan':'çan yok';
+ const seen={};
  for(const {c,n,q,bubs} of rows){
-  const ok=isNum(c.vize);q('.body').hidden=!ok;n.querySelectorAll('.t').forEach(e=>e.hidden=S.scen!=='t');
-  if(!ok){q('.warn').textContent='Vize notunu girince hesaplanır. Şimdilik ortalamaya katılmıyor.';continue}
-  for(const [l,b] of bubs){const f=need(S,c,l,S.scen);b.disabled=f===null;b.lastChild.textContent=f===null?'olmuyor':f;b.setAttribute('aria-pressed',c.target===l);b.setAttribute('aria-label',f===null?l+' ulaşılamaz':l+' için finalden en az '+f)}
-  const f=plan(S,c),g=grade(S,c,f,S.scen);
-  if(document.activeElement!==q('.fin'))q('.fin').value=f;q('.rng').value=f;q('.rng').setAttribute('aria-label',c.name+' planlanan final');
-  q('.res').replaceChildren(document.createTextNode('Başarı notu '+g.h+', harf '),el('b',g.l+(g.pass?'':' (kaldı)')));
-  q('.warn').textContent=c.target&&need(S,c,c.target,S.scen)===null?c.target+' bu vizeyle ulaşılamıyor. Finalden 100 alırsan '+g.l+' olur.'
-   :!g.pass&&f<S.minFinal?'Final barajı '+S.minFinal+', altında kalınca ders geçilmez.':'';
+  const ok=isNum(c.vize);n.classList.toggle('off',!ok);q('.nm').textContent=c.name||'Ders';q('.vz').setAttribute('aria-label',(c.name||'Ders')+' vize notu');
+  n.querySelectorAll('.t').forEach(e=>e.hidden=!S.t);q('.fl').hidden=!ok;
+  if(!ok){bubs.forEach(([,b])=>{b.disabled=true;b.setAttribute('aria-pressed',false)});count(q('.out b'),null);q('.out small').textContent='';q('.track i').style.transform='';n.classList.remove('fail');
+   const o=bell.dots.get(c);if(o){o.e.remove();bell.dots.delete(c)}continue}
+  const f=plan(S,c),g=grade(S,c,f,sc);n.classList.toggle('fail',!g.pass);
+  for(const [l,b] of bubs){const m=need(S,c,l,sc);b.disabled=m===null;b.setAttribute('aria-pressed',g.pass&&g.l===l);b.setAttribute('aria-label',c.name+' '+l+(m===null?' ulaşılamaz':', final en az '+m));b.title=m===null?'ulaşılamaz':'en az '+m}
+  count(q('.out b'),f,x=>Math.round(x));
+  q('.out small').textContent=g.pass?'final ≥ '+need(S,c,g.l,sc):g.l+', kaldı';
+  q('.track i').style.transform='scaleX('+f/100+')';q('.rng').value=f;
+  let o=bell.dots.get(c);if(!o){o={e:sv('circle',{r:7}),x:32,k:0};$('#bd').append(o.e);bell.dots.set(c,o)}
+  o.to=Math.max(33,g.h);o.tk=seen[g.h]=(seen[g.h]??-1)+1;
  }
- const a=averages(S,S.scen);$('#gano').textContent=fmt(a.gano);$('#yano').textContent=fmt(a.yano);
- const miss=S.courses.filter(c=>!isNum(c.vize)).length;
- $('#sumNote').textContent=miss?miss+' dersin vizesi boş, hesaba katılmadı.':'';
- const t=$('#cmp'),h=el('thead'),b=el('tbody'),ft=el('tfoot'),tr=(cells,tag)=>{const r=el('tr');cells.forEach(([x,cl])=>r.append(el(tag,x,cl)));return r};
- const cs=S.courses.filter(c=>isNum(c.vize)),on=s=>s===S.scen?'on':'',vis=SC.filter(([v])=>v!=='t'||cs.some(tReady));
- h.append(tr([['Ders'],['Final'],...vis.map(([v,x])=>[v==='c'?'Özel ('+(S.custom>0?'+':'')+(S.custom||0)+')':x.replace('Çan ','').replace('yok','Çan yok'),on(v)])],'th'));
- cs.forEach(c=>{const f=plan(S,c);b.append(tr([[c.name],[f],...vis.map(([v])=>{const g=grade(S,c,f,v);return [g.l,on(v)+(g.pass?'':' f')]})],'td'))});
- ft.append(tr([['GANO'],[''],...vis.map(([v])=>[fmt(averages(S,v).gano),on(v)])],'td'));
- t.replaceChildren(h,b,ft);
+ runBell();
+ const a=live(S).length?averages(S,sc).gano:null;count($('#gano'),a,fmt);
+ $('.arc').style.strokeDasharray=(a||0)/4+' 1';
+ const win=a>=3.5-1e-9?'Yüksek onur':a>=3-1e-9?'Onur':'',b=$('#badge');
+ b.textContent=win||(a===null?'vizeni yaz':'GANO');b.classList.toggle('win',!!win);
+ if(win&&win!==lastWin){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}lastWin=win;
+ const t=bestStep(S);$('#tip').hidden=!t;
+ if(t){$('#tip span').replaceChildren(el('b',t.c.name),' '+t.l+' olsun: finale +'+t.df+', GANO +'+t.dg.toFixed(2).replace('.',','));$('#tip').onclick=()=>{S.strat=null;t.c.target=t.l;update()}}
 }
 
-$('#scen').onchange=e=>{S.scen=e.target.value;update()};
-$('#custom').oninput=e=>{S.custom=val(e.target)??0;update()};
-$('#margin').oninput=e=>{S.margin=val(e.target)??0;update()};
+for(const g of [2,3,3.5]){const r=g/4*2*Math.PI;$('#ticks').append(sv('line',{class:'tick',x1:115+97*Math.cos(r),y1:115+97*Math.sin(r),x2:115+111*Math.cos(r),y2:115+111*Math.sin(r),style:'stroke-width:3'}))}
+$('#shift').oninput=e=>{S.shift=+e.target.value;update()};
+$('#s6').onchange=e=>{S.t=e.target.checked;update()};
 document.querySelectorAll('[data-set]').forEach(i=>{clampBox(i);i.oninput=()=>{const n=val(i);if(n!==null){S[i.dataset.set]=n;update()}}});
-[$('#custom'),$('#margin')].forEach(clampBox);
-$('#all').onchange=e=>{if(e.target.value){S.courses.forEach(c=>c.target=e.target.value);e.target.value='';update()}};
-$('#add').onclick=()=>{S.courses.push({name:'Yeni ders',credit:2,vize:null,target:'BB',final:null,mean:null,sd:null});build();rows.at(-1).q('[data-k=name]').select()};
-$('#reset').onclick=()=>{if(confirm('Tüm değişikliklerin silinip başlangıç değerleri yüklensin mi?')){S=defaults();build()}};
+$('#gear').onclick=()=>$('#dlg').showModal();$('#ok').onclick=()=>$('#dlg').close();
+$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#reset').onclick=()=>{if(confirm('Her şey başlangıca dönsün mü?')){S=defaults();build();$('#dlg').close()}};
+$('#add').onclick=()=>{S.courses.push({name:'Yeni ders',credit:2,vize:null,target:'BB',final:null,mean:null,sd:null});build();const r=rows.at(-1);r.q('.nm').click();r.q('[data-k=name]').select()};
 build();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
